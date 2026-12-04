@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Login view
+    Left:  shared brand panel (brand-panel.fxml)
+    Right: sign-in form card
+-->
+<HBox xmlns="http://javafx.com/javafx/27"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.assetmanager.controllers.LoginController"
+      prefWidth="1200"
+      prefHeight="800">
+
+    <stylesheets>
+        <URL value="@../css/theme.css"/>
+        <URL value="@../css/auth.css"/>
+    </stylesheets>
+
+    <!-- Brand panel -->
+    <fx:include source="brand-panel.fxml"/>
+
+    <!-- Form side (scrolls only if the window is too short) -->
+    <ScrollPane styleClass="form-scroll" HBox.hgrow="ALWAYS"
+                fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
+        <StackPane styleClass="form-side">
+            <VBox styleClass="form-card" maxWidth="440" minHeight="-Infinity" maxHeight="-Infinity">
+
+                <!-- Header -->
+                <VBox spacing="6">
+                    <Label text="Welcome back" styleClass="form-title"/>
+                    <Label text="Sign in to view your asset portfolio." styleClass="form-subtitle" wrapText="true"/>
+                </VBox>
+
+                <!-- Fields -->
+                <VBox spacing="18">
+                    <VBox.margin>
+                        <Insets top="32"/>
+                    </VBox.margin>
+
+                    <VBox spacing="6">
+                        <Label text="Username" styleClass="field-label"/>
+                        <TextField fx:id="usernameField" promptText="Enter your username" styleClass="input-field"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Password" styleClass="field-label"/>
+                        <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="input-field"/>
+                    </VBox>
+
+                    <!-- Error message: hidden until the controller shows it -->
+                    <Label fx:id="errorLabel" styleClass="form-error" maxWidth="Infinity" wrapText="true"
+                           visible="false" managed="false"/>
+                </VBox>
+
+                <!-- Submit -->
+                <Button text="Sign in" onAction="#login" defaultButton="true"
+                        styleClass="primary-button" maxWidth="Infinity">
+                    <VBox.margin>
+                        <Insets top="28"/>
+                    </VBox.margin>
+                </Button>
+
+                <!-- Switch to sign-up -->
+                <HBox alignment="CENTER" spacing="4">
+                    <VBox.margin>
+                        <Insets top="24"/>
+                    </VBox.margin>
+                    <Label text="Don't have an account?" styleClass="form-footer-text"/>
+                    <Hyperlink text="Create one" onAction="#goToSignup" styleClass="text-link"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</HBox>

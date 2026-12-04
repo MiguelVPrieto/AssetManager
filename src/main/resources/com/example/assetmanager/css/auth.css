@@ -1,0 +1,193 @@
+/*
+ * Asset Manager - authentication views (login / sign-up)
+ * Layout: brand panel on the left, form card on the right.
+ * Relies on the palette defined in theme.css.
+ */
+
+/* =====================================================
+   Brand panel (left side) - brand-panel.fxml
+   ===================================================== */
+
+.brand-panel {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #0b1b33 0%, #12305a 55%, #1b4a85 100%);
+}
+
+/* Decorative background glows */
+.brand-orb-teal {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(45, 212, 191, 0.22) 0%, rgba(45, 212, 191, 0) 100%);
+}
+
+.brand-orb-blue {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(59, 130, 246, 0.32) 0%, rgba(59, 130, 246, 0) 100%);
+}
+
+/* Decorative growth curve */
+.brand-wave-area {
+    -fx-fill: linear-gradient(to bottom, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0) 100%);
+    -fx-stroke: transparent;
+}
+
+.brand-wave-line {
+    -fx-fill: transparent;
+    -fx-stroke: rgba(94, 234, 212, 0.40);
+    -fx-stroke-width: 2.5;
+    -fx-stroke-line-cap: round;
+}
+
+/* Logo */
+.brand-logo {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -am-accent 0%, -am-primary 100%);
+    -fx-background-radius: 12;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-width: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+}
+
+.brand-logo-icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2.2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Headline */
+.brand-eyebrow {
+    -fx-text-fill: -am-accent-soft;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.brand-headline {
+    -fx-text-fill: white;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+
+.brand-tagline {
+    -fx-text-fill: rgba(255, 255, 255, 0.72);
+    -fx-font-size: 15px;
+    -fx-line-spacing: 3px;
+}
+
+/* Feature highlights */
+.feature-icon-box {
+    -fx-background-color: rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.07);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 11, 10;
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+    -fx-pref-width: 42px;
+    -fx-pref-height: 42px;
+    -fx-max-width: 42px;
+    -fx-max-height: 42px;
+}
+
+.feature-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -am-accent-soft;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.85;
+    -fx-scale-y: 0.85;
+}
+
+.feature-title {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.feature-text {
+    -fx-text-fill: rgba(255, 255, 255, 0.62);
+    -fx-font-size: 13px;
+}
+
+.brand-footer {
+    -fx-text-fill: rgba(255, 255, 255, 0.45);
+    -fx-font-size: 12px;
+}
+
+/* =====================================================
+   Form side (right side)
+   ===================================================== */
+
+/* Scrolls the form only when the window is too short to fit it */
+.form-scroll,
+.form-scroll:focused {
+    -fx-background: -am-background;
+    -fx-background-color: -am-background;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.form-scroll > .viewport {
+    -fx-background-color: -am-background;
+}
+
+/* Slim scrollbar */
+.form-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.form-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.form-scroll .scroll-bar .thumb {
+    -fx-background-color: #c5ccd8;
+    -fx-background-insets: 2;
+    -fx-background-radius: 5;
+}
+
+.form-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: #a9b3c4;
+}
+
+.form-scroll .scroll-bar .increment-button,
+.form-scroll .scroll-bar .decrement-button,
+.form-scroll .scroll-bar .increment-arrow,
+.form-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.form-side {
+    -fx-background-color: -am-background;
+    -fx-padding: 40;
+}
+
+.form-card {
+    -fx-background-color: -am-surface;
+    -fx-background-radius: 20;
+    -fx-padding: 44 44 36 44;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 40, 0, 0, 12);
+}
+
+.form-title {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.form-subtitle {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 14px;
+}
+
+.form-footer-text {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 13px;
+}

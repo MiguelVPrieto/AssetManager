@@ -1,5 +1,7 @@
 package com.example.assetmanager;
 
+import com.example.assetmanager.utils.ViewManager;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -17,6 +19,9 @@ public class Main extends Application {
                 Main.class.getResource("views/login.fxml")
         );
         Scene scene = new Scene(loader.load(), 1200, 800);
+
+        // Initializes ViewManager
+        ViewManager.setScene(scene);
 
         // Set the title and scene for the stage
         stage.setTitle("Asset Manager");

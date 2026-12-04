@@ -1,0 +1,135 @@
+/*
+ * Asset Manager - shared theme
+ * Colour palette and base control styles that every view can reuse.
+ */
+
+.root {
+    /* ---------- Palette ---------- */
+    -am-primary: #2563eb;
+    -am-primary-hover: #1d4ed8;
+    -am-primary-pressed: #1e40af;
+    -am-accent: #2dd4bf;
+    -am-accent-soft: #5eead4;
+
+    -am-surface: #ffffff;
+    -am-background: #f3f5fa;
+    -am-border: #d6dce6;
+    -am-border-hover: #b6c0d1;
+
+    -am-text: #0f172a;
+    -am-text-label: #334155;
+    -am-text-muted: #64748b;
+    -am-text-placeholder: #9aa4b5;
+
+    -am-danger: #b91c1c;
+    -am-danger-bg: #fef2f2;
+    -am-danger-border: #fecaca;
+
+    /* ---------- Base ---------- */
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-focus-color: -am-primary;
+    -fx-faint-focus-color: rgba(37, 99, 235, 0.15);
+}
+
+/* ---------- Text inputs (TextField / PasswordField) ---------- */
+
+.input-field {
+    -fx-background-color: -am-border, -am-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 0 14 0 14;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-font-size: 14px;
+    -fx-text-fill: -am-text;
+    -fx-prompt-text-fill: -am-text-placeholder;
+    -fx-highlight-fill: #bfdbfe;
+    -fx-highlight-text-fill: -am-text;
+}
+
+.input-field:hover {
+    -fx-background-color: -am-border-hover, -am-surface;
+}
+
+.input-field:focused {
+    -fx-background-color: rgba(37, 99, 235, 0.16), -am-primary, -am-surface;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 13, 10, 8.5;
+    -fx-prompt-text-fill: -am-text-placeholder;
+}
+
+/* ---------- Primary button ---------- */
+
+.primary-button {
+    -am-button-fill: -am-primary;
+    -am-button-ring: transparent;
+
+    -fx-background-color: -am-button-ring, -am-button-fill;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 13, 10;
+    -fx-min-height: 46px;
+    -fx-pref-height: 46px;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.30), 18, 0, 0, 6);
+}
+
+.primary-button:hover {
+    -am-button-fill: -am-primary-hover;
+}
+
+.primary-button:pressed {
+    -am-button-fill: -am-primary-pressed;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.22), 8, 0, 0, 2);
+}
+
+.primary-button:focus-visible {
+    -am-button-ring: rgba(37, 99, 235, 0.28);
+}
+
+/* ---------- Text link (Hyperlink) ---------- */
+
+.text-link {
+    -fx-text-fill: -am-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+.text-link:visited {
+    -fx-text-fill: -am-primary;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+    -fx-text-fill: -am-primary-hover;
+    -fx-underline: true;
+}
+
+.text-link:focused {
+    -fx-border-color: transparent;
+}
+
+/* ---------- Labels ---------- */
+
+.field-label {
+    -fx-text-fill: -am-text-label;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.form-error {
+    -fx-background-color: -am-danger-border, -am-danger-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: -am-danger;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}

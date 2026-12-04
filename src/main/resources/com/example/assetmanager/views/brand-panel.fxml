@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!--
+    Brand panel shared by the login and sign-up views (loaded with fx:include).
+    Purely visual: no controller, no fx:id and no event handlers.
+-->
+<StackPane xmlns="http://javafx.com/javafx/27"
+           xmlns:fx="http://javafx.com/fxml/1"
+           styleClass="brand-panel"
+           prefWidth="500"
+           minWidth="420">
+
+    <!-- Decorative background glows -->
+    <Circle styleClass="brand-orb-teal" radius="260" layoutX="520" layoutY="20"
+            managed="false" mouseTransparent="true"/>
+    <Circle styleClass="brand-orb-blue" radius="240" layoutX="0" layoutY="780"
+            managed="false" mouseTransparent="true"/>
+
+    <!-- Decorative growth curve along the bottom edge -->
+    <Pane StackPane.alignment="BOTTOM_LEFT" maxHeight="180" mouseTransparent="true">
+        <SVGPath styleClass="brand-wave-area"
+                 content="M0 100 C60 92 110 70 170 78 S270 112 330 84 S440 24 520 14 L520 180 L0 180 Z"/>
+        <SVGPath styleClass="brand-wave-line"
+                 content="M0 100 C60 92 110 70 170 78 S270 112 330 84 S440 24 520 14"/>
+    </Pane>
+
+    <!-- Content -->
+    <VBox>
+        <padding>
+            <Insets top="56" right="56" bottom="40" left="56"/>
+        </padding>
+
+        <!-- Logo -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <StackPane styleClass="brand-logo">
+                <SVGPath styleClass="brand-logo-icon"
+                         content="M22 7 L13.5 15.5 L8.5 10.5 L2 17 M16 7 L22 7 L22 13"/>
+            </StackPane>
+            <Label text="Asset Manager" styleClass="brand-name"/>
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Headline -->
+        <Label text="PORTFOLIO TRACKING" styleClass="brand-eyebrow"/>
+        <Label text="Your portfolio,&#10;at a glance." styleClass="brand-headline">
+            <VBox.margin>
+                <Insets top="10"/>
+            </VBox.margin>
+        </Label>
+        <Label text="Keep track of every asset you own, follow how it performs and understand where your money is, all in one place."
+               styleClass="brand-tagline" wrapText="true">
+            <VBox.margin>
+                <Insets top="16"/>
+            </VBox.margin>
+        </Label>
+
+        <!-- Feature highlights -->
+        <VBox spacing="20">
+            <VBox.margin>
+                <Insets top="36"/>
+            </VBox.margin>
+
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="feature-icon-box">
+                    <SVGPath styleClass="feature-icon"
+                             content="M12 2 L2 7 L12 12 L22 7 Z M2 17 L12 22 L22 17 M2 12 L12 17 L22 12"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="All your assets in one place" styleClass="feature-title"/>
+                    <Label text="Stocks, crypto, real estate, savings and more." styleClass="feature-text"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="feature-icon-box">
+                    <SVGPath styleClass="feature-icon"
+                             content="M22 12 L18 12 L15 21 L9 3 L6 12 L2 12"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Performance at a glance" styleClass="feature-title"/>
+                    <Label text="See how your portfolio evolves over time." styleClass="feature-text"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane styleClass="feature-icon-box">
+                    <SVGPath styleClass="feature-icon"
+                             content="M21.21 15.89 A10 10 0 1 1 8 2.83 M22 12 A10 10 0 0 0 12 2 L12 12 Z"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Clear allocation insights" styleClass="feature-title"/>
+                    <Label text="Understand how your wealth is distributed." styleClass="feature-text"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Label text="© 2026 Asset Manager" styleClass="brand-footer"/>
+    </VBox>
+</StackPane>
