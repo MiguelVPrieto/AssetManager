@@ -1,6 +1,7 @@
 package com.example.assetmanager.controllers;
 
 import com.example.assetmanager.utils.ViewManager;
+import com.example.assetmanager.services.AuthenticationService;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -26,8 +27,40 @@ public class LoginController {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        System.out.println(username);
-        System.out.println(password);
+        int state = AuthenticationService.authenticateCredentials(username, password);
+
+        switch (state) {
+            case 0:
+                goToDashboard();
+            case 1:
+                errorLabel.setVisible(false);
+                errorLabel.setText("Wrong username and/or password");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+            case 2:
+                errorLabel.setVisible(false);
+                errorLabel.setText("Account does not exist");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+            case 3:
+                errorLabel.setVisible(false);
+                errorLabel.setText("Username is too long");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+            case 4:
+                errorLabel.setVisible(false);
+                errorLabel.setText("Password is too long");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+            case 5:
+                errorLabel.setVisible(false);
+                errorLabel.setText("Please insert a password to login");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+            default:
+                errorLabel.setVisible(false);
+                errorLabel.setText("");
+        }
     }
 
     // Load signup view
@@ -41,8 +74,7 @@ public class LoginController {
     }
 
     // Load dashboard view
-    @FXML
-    protected void goToDashboard (ActionEvent e) {
+    protected void goToDashboard () {
         try {
             ViewManager.switchView("dashboard.fxml");
         } catch (IOException err) {
