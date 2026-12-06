@@ -34,6 +34,44 @@ public class DatabaseManager {
         return password;
     }
 
+    public static String getEmail(String username) {
+        String email = "";
+        String sql = "SELECT email FROM users WHERE username = ?";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+            statement.setString(1, username);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    email = result.getString("email");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return email;
+    }
+
+    public static int getId(String username) {
+        int id = -1;
+        String sql = "SELECT id FROM users WHERE username = ?";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+            statement.setString(1, username);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    id = result.getInt("id");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return id;
+    }
+
     public static boolean emailValid(String email) {
         String sql = "SELECT * FROM users WHERE email = ?";
         try (

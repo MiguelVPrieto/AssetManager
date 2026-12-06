@@ -1,8 +1,9 @@
 package com.example.assetmanager.controllers;
 
+import com.example.assetmanager.models.User;
+import com.example.assetmanager.utils.SessionManager;
 import com.example.assetmanager.utils.ViewManager;
 import com.example.assetmanager.services.AuthenticationService;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
@@ -21,16 +22,20 @@ public class LoginController {
     @FXML
     private Label errorLabel;
 
+    private String username;
+
     // Login verification and redirection
     @FXML
     protected void login(ActionEvent e) {
-        String username = usernameField.getText();
+        username = usernameField.getText();
         String password = passwordField.getText();
 
         int state = AuthenticationService.authenticateCredentials(username, password);
 
         switch (state) {
             case 0:
+                User user = new User(username);
+                SessionManager.setCurrentUser(user);
                 goToDashboard();
                 break;
             case 1:
