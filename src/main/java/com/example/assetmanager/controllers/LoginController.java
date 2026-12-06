@@ -64,6 +64,8 @@ public class LoginController {
                 errorLabel.setManaged(true);
                 break;
             default:
+                errorLabel.setVisible(false);
+                errorLabel.setManaged(false);
                 break;
         }
     }

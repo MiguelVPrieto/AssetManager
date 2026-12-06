@@ -1,5 +1,7 @@
 package com.example.assetmanager.utils;
 
+import com.example.assetmanager.models.Asset;
+
 import java.sql.*;
 
 
@@ -114,9 +116,9 @@ public class DatabaseManager {
 
     public static boolean createUser(String username, String email, String password) {
         String sql = """
-            INSERT INTO users (username, email, password_hash)
-            VALUES (?, ?, ?)
-        """;
+INSERT INTO users (username, email, password_hash)
+VALUES (?, ?, ?)
+""";
         try (
                 Connection connection = getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql);
@@ -163,11 +165,32 @@ public class DatabaseManager {
                 ) {
             statement.setInt(1, userId);
             try (ResultSet result = statement.executeQuery()) {
-                while (i > 0) {
+                do {
                     result.next();
                     i--;
-                }
+                } while (i > 0);
                 assetId = result.getInt("assetId");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return assetId;
+    }
+
+    public static int getAssetId(String ticker, int userId) {
+        String sql = "SELECT assetId FROM assets WHERE userId = ? AND ticker = ?";
+        int assetId = -1;
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, userId);
+            statement.setString(2, ticker);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    assetId = result.getInt("assetId");
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -196,9 +219,9 @@ public class DatabaseManager {
         return assetName;
     }
 
-    public static String getAssetPrice(int assetId) {
+    public static float getAssetPrice(int assetId) {
         String sql = "SELECT price FROM assets WHERE assetId = ?";
-        String assetPrice = "";
+        float assetPrice = 0.0f;
         try (
                 Connection connection = getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql);
@@ -206,7 +229,7 @@ public class DatabaseManager {
             statement.setInt(1, assetId);
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
-                    assetPrice = result.getString("price");
+                    assetPrice = result.getFloat("price");
                 }
             }
         } catch (SQLException e) {
@@ -234,5 +257,114 @@ public class DatabaseManager {
         }
 
         return assetQuantity;
+    }
+
+    public static String getAssetTicker(int assetId) {
+        String sql = "SELECT ticker FROM assets WHERE assetId = ?";
+        String assetTicker = "";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, assetId);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    assetTicker = result.getString("ticker");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return assetTicker;
+    }
+
+    public static boolean addAsset(Asset asset) {
+        String sql = """
+INSERT INTO assets (userId, name, quantity, price, ticker)
+VALUES (?, ?, ?, ?, ?)
+""";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, asset.getUserId());
+            statement.setString(2, asset.name);
+            statement.setInt(3, asset.quantity);
+            statement.setFloat(4, asset.price);
+            statement.setString(5, asset.ticker);
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows > 0) return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    public static int alreadyAdded(String ticker, int userId) {
+        String sql = "SELECT assetId FROM assets WHERE ticker = ? AND userId = ?";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setString(1, ticker);
+            statement.setInt(2, userId);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return result.getInt("assetId");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return -1;
+    }
+
+    public static boolean setNumberAssets(int numberAssets, int userId) {
+        String sql = """
+UPDATE users
+SET numberAssets = ?
+WHERE id = ?
+""";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, numberAssets);
+            statement.setInt(2, userId);
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows > 0) return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    public static boolean updateAsset(int assetId, int assetQuantity, float assetPrice) {
+        String sql = """
+UPDATE assets
+SET quantity = ?, price = ?
+WHERE assetId = ?
+""";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, assetQuantity);
+            statement.setFloat(2, assetPrice);
+            statement.setInt(3, assetId);
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows > 0) return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 }
