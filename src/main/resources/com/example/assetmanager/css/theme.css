@@ -70,11 +70,17 @@
     -fx-background-radius: 13, 10;
     -fx-min-height: 46px;
     -fx-pref-height: 46px;
+    -fx-padding: 0 20 0 20;
+    -fx-graphic-text-gap: 8;
     -fx-text-fill: white;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.30), 18, 0, 0, 6);
+}
+
+.primary-button .button-icon {
+    -fx-stroke: white;
 }
 
 .primary-button:hover {
@@ -88,6 +94,151 @@
 
 .primary-button:focus-visible {
     -am-button-ring: rgba(37, 99, 235, 0.28);
+}
+
+/* ---------- Secondary button (outlined) ---------- */
+
+.secondary-button {
+    -am-button-fill: -am-surface;
+    -am-button-border: -am-border;
+    -am-button-ring: transparent;
+
+    -fx-background-color: -am-button-ring, -am-button-border, -am-button-fill;
+    -fx-background-insets: -3, 0, 1;
+    -fx-background-radius: 13, 10, 9;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-padding: 0 18 0 18;
+    -fx-graphic-text-gap: 8;
+    -fx-text-fill: -am-text-label;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -am-button-fill: #f8fafc;
+    -am-button-border: -am-border-hover;
+}
+
+.secondary-button:pressed {
+    -am-button-fill: #eef2f7;
+}
+
+.secondary-button:focus-visible {
+    -am-button-ring: rgba(37, 99, 235, 0.28);
+    -am-button-border: -am-primary;
+}
+
+.secondary-button .button-icon {
+    -fx-stroke: -am-text-label;
+}
+
+/* ---------- Icon-only button ---------- */
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+    -fx-cursor: hand;
+}
+
+.icon-button .button-icon {
+    -fx-stroke: #94a3b8;
+}
+
+.icon-button:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.icon-button:hover .button-icon {
+    -fx-stroke: -am-text;
+}
+
+.icon-button:focus-visible {
+    -fx-background-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Red on hover, for destructive actions such as delete */
+.icon-button-danger:hover {
+    -fx-background-color: -am-danger-bg;
+}
+
+.icon-button-danger:hover .button-icon {
+    -fx-stroke: #dc2626;
+}
+
+/* ---------- Icons (SVGPath drawn as outlines) ---------- */
+
+.button-icon {
+    -fx-fill: transparent;
+    -fx-stroke-width: 2.2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.75;
+    -fx-scale-y: 0.75;
+}
+
+/* ---------- Logo mark (brand panel and sidebar) ---------- */
+
+.brand-logo {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -am-accent 0%, -am-primary 100%);
+    -fx-background-radius: 12;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-width: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+}
+
+.brand-logo-icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2.2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Slim scroll bars (every ScrollPane) ---------- */
+
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.scroll-pane .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 10;
+}
+
+.scroll-pane .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: #c5ccd8;
+    -fx-background-insets: 2;
+    -fx-background-radius: 5;
+}
+
+.scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: #a9b3c4;
+}
+
+.scroll-pane .scroll-bar .increment-button,
+.scroll-pane .scroll-bar .decrement-button,
+.scroll-pane .scroll-bar .increment-arrow,
+.scroll-pane .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
 }
 
 /* ---------- Text link (Hyperlink) ---------- */

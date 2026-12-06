@@ -1,1 +1,377 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!--
+    Dashboard (home) view
+    Left:  navigation sidebar + signed-in user
+    Right: page header, portfolio overview (total value + allocation chart) and the asset list
+    Top layer: "Add asset" dialog, hidden until the controller shows it
+
+    Asset rows are not defined here: load asset-row.fxml once per asset and add it to "assetList".
+-->
+<StackPane xmlns="http://javafx.com/javafx/27"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.assetmanager.controllers.DashboardController"
+           prefWidth="1200"
+           prefHeight="800">
+
+    <stylesheets>
+        <URL value="@../css/theme.css"/>
+        <URL value="@../css/dashboard.css"/>
+    </stylesheets>
+
+    <!-- =========================================================
+         Main layout
+         ========================================================= -->
+    <HBox>
+
+        <!-- ===================== Sidebar ===================== -->
+        <VBox styleClass="sidebar" prefWidth="240" minWidth="240" maxWidth="240">
+
+            <!-- Logo -->
+            <HBox styleClass="sidebar-brand" alignment="CENTER_LEFT" spacing="12">
+                <StackPane styleClass="brand-logo">
+                    <SVGPath styleClass="brand-logo-icon"
+                             content="M22 7 L13.5 15.5 L8.5 10.5 L2 17 M16 7 L22 7 L22 13"/>
+                </StackPane>
+                <Label text="Asset Manager" styleClass="sidebar-brand-name"/>
+            </HBox>
+
+            <!-- Navigation -->
+            <Label text="MENU" styleClass="sidebar-section-label"/>
+            <VBox spacing="4">
+                <Button fx:id="navDashboard" text="Dashboard" styleClass="nav-item-active" maxWidth="Infinity">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="nav-icon"
+                                     content="M3 3 H10 V10 H3 Z M14 3 H21 V10 H14 Z M14 14 H21 V21 H14 Z M3 14 H10 V21 H3 Z"/>
+                        </Group>
+                    </graphic>
+                </Button>
+                <Button fx:id="navWatchlist" text="Watchlist" styleClass="nav-item" maxWidth="Infinity">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="nav-icon"
+                                     content="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z"/>
+                        </Group>
+                    </graphic>
+                </Button>
+                <Button fx:id="navTransactions" text="Transactions" styleClass="nav-item" maxWidth="Infinity">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="nav-icon"
+                                     content="M8 3 L4 7 L8 11 M4 7 H20 M16 21 L20 17 L16 13 M20 17 H4"/>
+                        </Group>
+                    </graphic>
+                </Button>
+                <Button fx:id="navReports" text="Reports" styleClass="nav-item" maxWidth="Infinity">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="nav-icon"
+                                     content="M3 3 V21 H21 M18 17 V9 M13 17 V5 M8 17 V14"/>
+                        </Group>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Settings -->
+            <Button fx:id="navSettings" text="Settings" styleClass="nav-item" maxWidth="Infinity">
+                <graphic>
+                    <Group>
+                        <SVGPath styleClass="nav-icon"
+                                 content="M4 21 V14 M4 10 V3 M12 21 V12 M12 8 V3 M20 21 V16 M20 12 V3 M1 14 H7 M9 8 H15 M17 16 H23"/>
+                    </Group>
+                </graphic>
+                <VBox.margin>
+                    <Insets bottom="12"/>
+                </VBox.margin>
+            </Button>
+
+            <!-- Signed-in user -->
+            <HBox styleClass="user-card" alignment="CENTER_LEFT" spacing="10">
+                <StackPane styleClass="user-avatar">
+                    <Label fx:id="userInitialsLabel" text="U" styleClass="user-avatar-text"/>
+                </StackPane>
+                <VBox HBox.hgrow="ALWAYS" minWidth="0" spacing="1">
+                    <Label fx:id="usernameLabel" text="Username" styleClass="user-name"/>
+                    <Label fx:id="emailLabel" text="email@example.com" styleClass="user-email"/>
+                </VBox>
+                <Button onAction="#logout" styleClass="sidebar-icon-button">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="button-icon"
+                                     content="M9 21 H5 A2 2 0 0 1 3 19 V5 A2 2 0 0 1 5 3 H9 M16 17 L21 12 L16 7 M21 12 H9"/>
+                        </Group>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Log out"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <!-- ===================== Content ===================== -->
+        <VBox styleClass="content" HBox.hgrow="ALWAYS" spacing="24">
+
+            <!-- Page header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Dashboard" styleClass="page-title"/>
+                    <Label fx:id="greetingLabel" text="Welcome back! Here's an overview of your portfolio."
+                           styleClass="page-subtitle"/>
+                </VBox>
+                <Button text="Add asset" onAction="#showAddAssetDialog" styleClass="primary-button">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="button-icon" content="M12 5 V19 M5 12 H19"/>
+                        </Group>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <!-- Overview: total value + allocation -->
+            <HBox spacing="24" minHeight="210" prefHeight="210" maxHeight="210">
+
+                <!-- Total portfolio value -->
+                <StackPane styleClass="hero-card" HBox.hgrow="ALWAYS" minWidth="400">
+
+                    <!-- Decorative sparkline -->
+                    <Group StackPane.alignment="TOP_RIGHT" mouseTransparent="true">
+                        <SVGPath styleClass="hero-spark-area"
+                                 content="M0 60 C21 58 33 44 52 47 S83 64 103 50 S139 19 176 12 L176 72 L0 72 Z"/>
+                        <SVGPath styleClass="hero-spark-line"
+                                 content="M0 60 C21 58 33 44 52 47 S83 64 103 50 S139 19 176 12"/>
+                        <Circle styleClass="hero-spark-dot" centerX="176" centerY="12" radius="4.5"/>
+                    </Group>
+
+                    <VBox spacing="6">
+                        <Label text="TOTAL PORTFOLIO VALUE" styleClass="hero-eyebrow"/>
+                        <Label fx:id="totalValueLabel" text="—" styleClass="hero-value"/>
+
+                        <Region VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="24">
+                            <VBox spacing="2">
+                                <Label text="Assets" styleClass="hero-stat-label"/>
+                                <Label fx:id="assetCountLabel" text="0" styleClass="hero-stat-value"/>
+                            </VBox>
+                            <Region styleClass="hero-divider"/>
+                            <VBox spacing="2">
+                                <Label text="Largest holding" styleClass="hero-stat-label"/>
+                                <Label fx:id="largestHoldingLabel" text="—" styleClass="hero-stat-value"/>
+                            </VBox>
+                            <Region styleClass="hero-divider"/>
+                            <VBox spacing="2">
+                                <Label text="Last updated" styleClass="hero-stat-label"/>
+                                <Label fx:id="lastUpdatedLabel" text="—" styleClass="hero-stat-value"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </StackPane>
+
+                <!-- Allocation chart -->
+                <VBox styleClass="card" prefWidth="360" minWidth="320" spacing="2">
+                    <Label text="Allocation" styleClass="card-title"/>
+                    <Label text="Share of the total value per asset" styleClass="card-subtitle"/>
+                    <StackPane VBox.vgrow="ALWAYS">
+                        <PieChart fx:id="allocationChart" styleClass="allocation-chart"
+                                  labelsVisible="false" legendSide="RIGHT" startAngle="90"
+                                  minWidth="0" minHeight="0" prefWidth="300" prefHeight="140"/>
+                        <!-- Shown while there is nothing to chart -->
+                        <Label fx:id="allocationEmptyLabel" styleClass="chart-empty-text" wrapText="true"
+                               text="Add assets to see how your portfolio is distributed."
+                               maxWidth="220"/>
+                    </StackPane>
+                </VBox>
+            </HBox>
+
+            <!-- Asset list -->
+            <VBox styleClass="assets-card" VBox.vgrow="ALWAYS">
+
+                <!-- Card header: title, search and sort -->
+                <HBox styleClass="assets-header" alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Your assets" styleClass="card-title"/>
+                            <Label fx:id="assetCountBadge" text="0" styleClass="count-badge"/>
+                        </HBox>
+                        <Label text="Every position in your portfolio" styleClass="card-subtitle"/>
+                    </VBox>
+
+                    <StackPane alignment="CENTER_LEFT" prefWidth="240" maxWidth="240">
+                        <TextField fx:id="searchField" promptText="Search by name or ticker" styleClass="search-field"/>
+                        <SVGPath styleClass="search-icon" mouseTransparent="true"
+                                 content="M11 3 A8 8 0 1 0 11 19 A8 8 0 1 0 11 3 Z M21 21 L16.65 16.65">
+                            <StackPane.margin>
+                                <Insets left="8"/>
+                            </StackPane.margin>
+                        </SVGPath>
+                    </StackPane>
+
+                    <ComboBox fx:id="sortComboBox" styleClass="select-field" prefWidth="190">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Value: high to low"/>
+                                <String fx:value="Value: low to high"/>
+                                <String fx:value="Name: A to Z"/>
+                                <String fx:value="Price: high to low"/>
+                                <String fx:value="Quantity: high to low"/>
+                            </FXCollections>
+                        </items>
+                        <value>
+                            <String fx:value="Value: high to low"/>
+                        </value>
+                    </ComboBox>
+                </HBox>
+
+                <!-- Table -->
+                <StackPane VBox.vgrow="ALWAYS">
+                    <ScrollPane fx:id="assetScrollPane" styleClass="assets-scroll"
+                                fitToWidth="true" hbarPolicy="NEVER">
+                        <VBox>
+                            <!-- Column headers (inside the scroll area so they stay aligned with the rows
+                                 when the scroll bar appears; widths come from the col-* style classes) -->
+                            <HBox styleClass="table-header" alignment="CENTER_LEFT" spacing="16">
+                                <Label text="ASSET" styleClass="col-asset" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                <Label text="PRICE" styleClass="col-price"/>
+                                <Label text="QUANTITY" styleClass="col-quantity"/>
+                                <Label text="VALUE" styleClass="col-value"/>
+                                <Label text="ALLOCATION" styleClass="col-allocation"/>
+                                <Region styleClass="col-actions"/>
+                            </HBox>
+
+                            <!-- The controller adds one asset-row.fxml per asset here -->
+                            <VBox fx:id="assetList"/>
+                        </VBox>
+                    </ScrollPane>
+
+                    <!-- Empty state: hide it once there is at least one asset -->
+                    <VBox fx:id="emptyState" styleClass="empty-state" alignment="CENTER" spacing="8">
+                        <StackPane styleClass="empty-icon-box">
+                            <SVGPath styleClass="empty-icon"
+                                     content="M4 7 H20 A2 2 0 0 1 22 9 V19 A2 2 0 0 1 20 21 H4 A2 2 0 0 1 2 19 V9 A2 2 0 0 1 4 7 Z M16 21 V5 A2 2 0 0 0 14 3 H10 A2 2 0 0 0 8 5 V21"/>
+                        </StackPane>
+                        <Label text="No assets yet" styleClass="empty-title">
+                            <VBox.margin>
+                                <Insets top="6"/>
+                            </VBox.margin>
+                        </Label>
+                        <Label text="Add your first asset to start tracking your portfolio." styleClass="empty-text"/>
+                        <Button text="Add your first asset" onAction="#showAddAssetDialog" styleClass="secondary-button">
+                            <graphic>
+                                <Group>
+                                    <SVGPath styleClass="button-icon" content="M12 5 V19 M5 12 H19"/>
+                                </Group>
+                            </graphic>
+                            <VBox.margin>
+                                <Insets top="10"/>
+                            </VBox.margin>
+                        </Button>
+                    </VBox>
+                </StackPane>
+            </VBox>
+        </VBox>
+    </HBox>
+
+    <!-- =========================================================
+         "Add asset" dialog - hidden by default (setVisible(true) to open)
+         ========================================================= -->
+    <StackPane fx:id="addAssetOverlay" styleClass="modal-overlay" visible="false">
+        <VBox styleClass="modal-card" maxWidth="460" minHeight="-Infinity" maxHeight="-Infinity">
+
+            <!-- Header -->
+            <HBox alignment="TOP_LEFT" spacing="14">
+                <StackPane styleClass="modal-icon-box">
+                    <Group>
+                        <SVGPath styleClass="button-icon" content="M12 5 V19 M5 12 H19"/>
+                    </Group>
+                </StackPane>
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="Add asset" styleClass="modal-title"/>
+                    <Label text="Enter the details of the asset you want to track." styleClass="modal-subtitle"
+                           wrapText="true"/>
+                </VBox>
+                <Button onAction="#closeAddAssetDialog" styleClass="icon-button">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="button-icon" content="M18 6 L6 18 M6 6 L18 18"/>
+                        </Group>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Close"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+
+            <!-- Fields -->
+            <VBox spacing="16">
+                <VBox.margin>
+                    <Insets top="24"/>
+                </VBox.margin>
+
+                <VBox spacing="6">
+                    <Label text="Name" styleClass="field-label"/>
+                    <TextField fx:id="assetNameField" promptText="e.g. Apple Inc." styleClass="input-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Ticker" styleClass="field-label"/>
+                    <TextField fx:id="assetTickerField" promptText="e.g. AAPL" styleClass="input-field"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Price" styleClass="field-label"/>
+                        <TextField fx:id="assetPriceField" promptText="0.00" styleClass="input-field"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Quantity" styleClass="field-label"/>
+                        <TextField fx:id="assetQuantityField" promptText="0" styleClass="input-field"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Live preview of price x quantity -->
+                <HBox styleClass="value-preview" alignment="CENTER_LEFT">
+                    <Label text="Position value" styleClass="value-preview-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="positionValueLabel" text="—" styleClass="value-preview-value"/>
+                </HBox>
+
+                <!-- Error message: hidden until the controller shows it -->
+                <Label fx:id="addAssetErrorLabel" styleClass="form-error" maxWidth="Infinity" wrapText="true"
+                       visible="false" managed="false"/>
+            </VBox>
+
+            <!-- Actions -->
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <VBox.margin>
+                    <Insets top="28"/>
+                </VBox.margin>
+                <Button text="Cancel" onAction="#closeAddAssetDialog" cancelButton="true"
+                        styleClass="secondary-button"/>
+                <Button text="Add asset" onAction="#addAsset" defaultButton="true"
+                        styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</StackPane>

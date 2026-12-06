@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!--
+    Asset row - template for ONE asset in the dashboard's asset list.
+    Load this file once per asset and add the result to the "assetList" VBox in dashboard.fxml.
+    Styles come from dashboard.css (the row inherits the dashboard's stylesheets).
+
+    No fx:controller is set, so it can be wired either from the dashboard controller
+    (through the loader's namespace) or with a row controller of your own.
+-->
+<HBox xmlns="http://javafx.com/javafx/27"
+      xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="asset-row"
+      alignment="CENTER_LEFT"
+      spacing="16">
+
+    <!-- Asset: avatar with ticker initials, name and ticker -->
+    <HBox styleClass="col-asset" alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
+        <StackPane fx:id="avatar" styleClass="asset-avatar">
+            <Label fx:id="avatarLabel" text="AB" styleClass="avatar-text"/>
+        </StackPane>
+        <VBox spacing="3" minWidth="0">
+            <Label fx:id="nameLabel" text="Asset name" styleClass="asset-name"/>
+            <Label fx:id="tickerLabel" text="TICKER" styleClass="ticker-chip"/>
+        </VBox>
+    </HBox>
+
+    <!-- Numbers -->
+    <Label fx:id="priceLabel" text="0.00" styleClass="col-price"/>
+    <Label fx:id="quantityLabel" text="0" styleClass="col-quantity"/>
+    <Label fx:id="valueLabel" text="0.00" styleClass="col-value"/>
+
+    <!-- Share of the total portfolio value (progress 0.0 - 1.0) -->
+    <HBox styleClass="col-allocation" spacing="10">
+        <ProgressBar fx:id="allocationBar" progress="0" styleClass="allocation-bar"/>
+        <Label fx:id="allocationLabel" text="0%" styleClass="allocation-text"/>
+    </HBox>
+
+    <!-- Delete -->
+    <Button fx:id="deleteButton" styleClass="icon-button, icon-button-danger">
+        <graphic>
+            <Group>
+                <SVGPath styleClass="button-icon"
+                         content="M3 6 H21 M19 6 V20 A2 2 0 0 1 17 22 H7 A2 2 0 0 1 5 20 V6 M8 6 V4 A2 2 0 0 1 10 2 H14 A2 2 0 0 1 16 4 V6 M10 11 V17 M14 11 V17"/>
+            </Group>
+        </graphic>
+        <tooltip>
+            <Tooltip text="Remove asset"/>
+        </tooltip>
+    </Button>
+</HBox>

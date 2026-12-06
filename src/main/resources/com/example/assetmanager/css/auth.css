@@ -34,26 +34,7 @@
     -fx-stroke-line-cap: round;
 }
 
-/* Logo */
-.brand-logo {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -am-accent 0%, -am-primary 100%);
-    -fx-background-radius: 12;
-    -fx-min-width: 44px;
-    -fx-min-height: 44px;
-    -fx-pref-width: 44px;
-    -fx-pref-height: 44px;
-    -fx-max-width: 44px;
-    -fx-max-height: 44px;
-}
-
-.brand-logo-icon {
-    -fx-fill: transparent;
-    -fx-stroke: white;
-    -fx-stroke-width: 2.2;
-    -fx-stroke-line-cap: round;
-    -fx-stroke-line-join: round;
-}
-
+/* Logo (.brand-logo / .brand-logo-icon live in theme.css) */
 .brand-name {
     -fx-text-fill: white;
     -fx-font-size: 20px;
@@ -135,34 +116,7 @@
     -fx-background-color: -am-background;
 }
 
-/* Slim scrollbar */
-.form-scroll .scroll-bar:vertical {
-    -fx-background-color: transparent;
-    -fx-pref-width: 10;
-}
-
-.form-scroll .scroll-bar .track {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-}
-
-.form-scroll .scroll-bar .thumb {
-    -fx-background-color: #c5ccd8;
-    -fx-background-insets: 2;
-    -fx-background-radius: 5;
-}
-
-.form-scroll .scroll-bar .thumb:hover {
-    -fx-background-color: #a9b3c4;
-}
-
-.form-scroll .scroll-bar .increment-button,
-.form-scroll .scroll-bar .decrement-button,
-.form-scroll .scroll-bar .increment-arrow,
-.form-scroll .scroll-bar .decrement-arrow {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
+/* (Slim scroll bar styles live in theme.css) */
 
 .form-side {
     -fx-background-color: -am-background;

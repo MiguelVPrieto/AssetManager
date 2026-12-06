@@ -1,0 +1,670 @@
+/*
+ * Asset Manager - dashboard view
+ * Layout: navigation sidebar on the left; overview cards and the asset list on the right.
+ * Relies on the palette and shared controls defined in theme.css.
+ */
+
+/* =====================================================
+   Sidebar
+   ===================================================== */
+
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0b1b33 0%, #10294d 100%);
+    -fx-padding: 28 16 20 16;
+}
+
+.sidebar-brand {
+    -fx-padding: 0 8 0 8;
+}
+
+.sidebar-brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-section-label {
+    -fx-text-fill: rgba(255, 255, 255, 0.38);
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 32 12 10 12;
+}
+
+/* Navigation items */
+.nav-item,
+.nav-item-active {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: rgba(255, 255, 255, 0.68);
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-cursor: hand;
+}
+
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: rgba(255, 255, 255, 0.55);
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.8;
+    -fx-scale-y: 0.8;
+}
+
+.nav-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-text-fill: white;
+}
+
+.nav-item:hover .nav-icon {
+    -fx-stroke: white;
+}
+
+.nav-item:focus-visible,
+.nav-item-active:focus-visible {
+    -fx-background-color: rgba(94, 234, 212, 0.16);
+}
+
+.nav-item-active {
+    -fx-background-color: linear-gradient(to right, rgba(45, 212, 191, 0.20) 0%, rgba(37, 99, 235, 0.10) 100%);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.nav-item-active .nav-icon {
+    -fx-stroke: -am-accent-soft;
+}
+
+/* Signed-in user card */
+.user-card {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 12;
+    -fx-padding: 10 6 10 10;
+}
+
+.user-avatar {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -am-accent 0%, -am-primary 100%);
+    -fx-background-radius: 18;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+}
+
+.user-avatar-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.user-name {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.user-email {
+    -fx-text-fill: rgba(255, 255, 255, 0.50);
+    -fx-font-size: 12px;
+}
+
+.sidebar-icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-pref-width: 34px;
+    -fx-pref-height: 34px;
+    -fx-cursor: hand;
+}
+
+.sidebar-icon-button .button-icon {
+    -fx-stroke: rgba(255, 255, 255, 0.60);
+}
+
+.sidebar-icon-button:hover,
+.sidebar-icon-button:focus-visible {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+}
+
+.sidebar-icon-button:hover .button-icon {
+    -fx-stroke: white;
+}
+
+/* =====================================================
+   Main content
+   ===================================================== */
+
+.content {
+    -fx-background-color: -am-background;
+    -fx-padding: 28 32 28 32;
+}
+
+.page-title {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 14px;
+}
+
+/* Generic white card */
+.card,
+.assets-card {
+    -fx-background-color: -am-surface;
+    -fx-background-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 24, 0, 0, 6);
+}
+
+.card {
+    -fx-padding: 22 24 18 24;
+}
+
+.card-title {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.card-subtitle {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Hero card: total portfolio value ---------- */
+
+.hero-card {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #0f2a52 0%, #173f86 55%, #2563eb 100%);
+    -fx-background-radius: 18;
+    -fx-padding: 24 28 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(29, 78, 216, 0.28), 24, 0, 0, 10);
+}
+
+.hero-eyebrow {
+    -fx-text-fill: -am-accent-soft;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.hero-value {
+    -fx-text-fill: white;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
+.hero-stat-label {
+    -fx-text-fill: rgba(255, 255, 255, 0.60);
+    -fx-font-size: 12px;
+}
+
+.hero-stat-value {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.hero-divider {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+}
+
+/* Decorative sparkline */
+.hero-spark-area {
+    -fx-fill: linear-gradient(to bottom, rgba(94, 234, 212, 0.30) 0%, rgba(94, 234, 212, 0) 100%);
+    -fx-stroke: transparent;
+}
+
+.hero-spark-line {
+    -fx-fill: transparent;
+    -fx-stroke: -am-accent-soft;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.hero-spark-dot {
+    -fx-fill: white;
+    -fx-stroke: -am-accent-soft;
+    -fx-stroke-width: 3;
+}
+
+/* ---------- Allocation card (PieChart) ---------- */
+
+.allocation-chart {
+    -fx-padding: 0;
+}
+
+.allocation-chart .chart-content {
+    -fx-padding: 4 0 0 0;
+}
+
+.allocation-chart .chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 2;
+}
+
+.allocation-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 0 8;
+}
+
+.allocation-chart .chart-legend-item {
+    -fx-text-fill: -am-text-label;
+    -fx-font-size: 12px;
+}
+
+.allocation-chart .pie-legend-symbol {
+    -fx-background-radius: 3;
+    -fx-padding: 5;
+}
+
+/* Slice colours: they match the avatar tones of the asset rows (tone-0 ... tone-7) */
+.default-color0.chart-pie { -fx-pie-color: #2563eb; }
+.default-color1.chart-pie { -fx-pie-color: #14b8a6; }
+.default-color2.chart-pie { -fx-pie-color: #8b5cf6; }
+.default-color3.chart-pie { -fx-pie-color: #f59e0b; }
+.default-color4.chart-pie { -fx-pie-color: #f43f5e; }
+.default-color5.chart-pie { -fx-pie-color: #0ea5e9; }
+.default-color6.chart-pie { -fx-pie-color: #10b981; }
+.default-color7.chart-pie { -fx-pie-color: #6366f1; }
+
+.chart-empty-text {
+    -fx-text-fill: -am-text-placeholder;
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+}
+
+/* =====================================================
+   Asset list
+   ===================================================== */
+
+.assets-card {
+    -fx-padding: 22 0 8 0;
+}
+
+.assets-header {
+    -fx-padding: 0 24 16 24;
+}
+
+.count-badge {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 999;
+    -fx-padding: 1 9 1 9;
+    -fx-text-fill: #1d4ed8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Search box (TextField with an icon on the left) */
+.search-field {
+    -fx-background-color: -am-border, -am-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 0 12 0 36;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-font-size: 13px;
+    -fx-text-fill: -am-text;
+    -fx-prompt-text-fill: -am-text-placeholder;
+    -fx-highlight-fill: #bfdbfe;
+    -fx-highlight-text-fill: -am-text;
+}
+
+.search-field:hover {
+    -fx-background-color: -am-border-hover, -am-surface;
+}
+
+.search-field:focused {
+    -fx-background-color: rgba(37, 99, 235, 0.16), -am-primary, -am-surface;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 13, 10, 8.5;
+    -fx-prompt-text-fill: -am-text-placeholder;
+}
+
+.search-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -am-text-placeholder;
+    -fx-stroke-width: 2.2;
+    -fx-stroke-line-cap: round;
+    -fx-scale-x: 0.7;
+    -fx-scale-y: 0.7;
+}
+
+/* Sort drop-down (ComboBox) */
+.select-field {
+    -fx-background-color: -am-border, -am-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-padding: 0 2 0 6;
+    -fx-cursor: hand;
+}
+
+.select-field:hover {
+    -fx-background-color: -am-border-hover, -am-surface;
+}
+
+.select-field:focused,
+.select-field:showing {
+    -fx-background-color: rgba(37, 99, 235, 0.16), -am-primary, -am-surface;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 13, 10, 8.5;
+}
+
+.select-field > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -am-text-label;
+    -fx-font-size: 13px;
+    -fx-padding: 0 6 0 6;
+}
+
+.select-field > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 6;
+}
+
+.select-field > .arrow-button > .arrow {
+    -fx-background-color: -am-text-muted;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -am-border, -am-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 16, 0, 0, 6);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 8 10 8 10;
+    -fx-text-fill: -am-text-label;
+    -fx-font-size: 13px;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: -am-primary;
+    -fx-font-weight: bold;
+}
+
+/* Column header row */
+.table-header {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #eef1f6;
+    -fx-border-width: 1 0 1 0;
+    -fx-padding: 10 24 10 24;
+}
+
+.table-header .label {
+    -fx-text-fill: #8a94a6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Column widths - shared by the header and every row so they line up */
+.col-asset {
+    -fx-min-width: 180px;
+}
+
+.col-price {
+    -fx-min-width: 110px;
+    -fx-pref-width: 110px;
+    -fx-max-width: 110px;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.col-quantity {
+    -fx-min-width: 100px;
+    -fx-pref-width: 100px;
+    -fx-max-width: 100px;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.col-value {
+    -fx-min-width: 120px;
+    -fx-pref-width: 120px;
+    -fx-max-width: 120px;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.col-allocation {
+    -fx-min-width: 150px;
+    -fx-pref-width: 150px;
+    -fx-max-width: 150px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.col-actions {
+    -fx-min-width: 36px;
+    -fx-pref-width: 36px;
+    -fx-max-width: 36px;
+}
+
+/* Scroll area that holds the rows */
+.assets-scroll,
+.assets-scroll:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.assets-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Asset row (asset-row.fxml) ---------- */
+
+.asset-row {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #f0f2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 24 12 24;
+}
+
+.asset-row:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.asset-name {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.ticker-chip {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 6;
+    -fx-padding: 1 6 1 6;
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.asset-row .col-price,
+.asset-row .col-quantity {
+    -fx-text-fill: -am-text-label;
+    -fx-font-size: 14px;
+}
+
+.asset-row .col-value {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Allocation bar */
+.allocation-bar {
+    -fx-pref-width: 84px;
+    -fx-min-width: 84px;
+}
+
+.allocation-bar > .track {
+    -fx-background-color: #e8edf5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+}
+
+.allocation-bar > .bar {
+    -fx-background-color: linear-gradient(to right, -am-accent 0%, -am-primary 100%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+}
+
+.allocation-text {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 12px;
+    -fx-min-width: 44px;
+}
+
+/* Avatar with the ticker initials. Default colour = tone-0 */
+.asset-avatar {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 12;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+.avatar-text {
+    -fx-text-fill: #1d4ed8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Optional colour tones: add "tone-0" ... "tone-7" to the avatar's style classes */
+.asset-avatar.tone-0 { -fx-background-color: #dbeafe; }
+.tone-0 .avatar-text { -fx-text-fill: #1d4ed8; }
+.asset-avatar.tone-1 { -fx-background-color: #ccfbf1; }
+.tone-1 .avatar-text { -fx-text-fill: #0f766e; }
+.asset-avatar.tone-2 { -fx-background-color: #ede9fe; }
+.tone-2 .avatar-text { -fx-text-fill: #6d28d9; }
+.asset-avatar.tone-3 { -fx-background-color: #fef3c7; }
+.tone-3 .avatar-text { -fx-text-fill: #b45309; }
+.asset-avatar.tone-4 { -fx-background-color: #ffe4e6; }
+.tone-4 .avatar-text { -fx-text-fill: #be123c; }
+.asset-avatar.tone-5 { -fx-background-color: #e0f2fe; }
+.tone-5 .avatar-text { -fx-text-fill: #0369a1; }
+.asset-avatar.tone-6 { -fx-background-color: #d1fae5; }
+.tone-6 .avatar-text { -fx-text-fill: #047857; }
+.asset-avatar.tone-7 { -fx-background-color: #e0e7ff; }
+.tone-7 .avatar-text { -fx-text-fill: #4338ca; }
+
+/* ---------- Empty state ---------- */
+
+.empty-state {
+    -fx-padding: 32;
+}
+
+.empty-icon-box {
+    -fx-background-color: #eff6ff;
+    -fx-background-radius: 18;
+    -fx-min-width: 64px;
+    -fx-min-height: 64px;
+    -fx-pref-width: 64px;
+    -fx-pref-height: 64px;
+    -fx-max-width: 64px;
+    -fx-max-height: 64px;
+}
+
+.empty-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -am-primary;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.empty-title {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.empty-text {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 13px;
+}
+
+/* =====================================================
+   "Add asset" dialog (overlay)
+   ===================================================== */
+
+.modal-overlay {
+    -fx-background-color: rgba(11, 27, 51, 0.55);
+    -fx-padding: 32;
+}
+
+.modal-card {
+    -fx-background-color: -am-surface;
+    -fx-background-radius: 20;
+    -fx-padding: 28 28 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(11, 27, 51, 0.35), 48, 0, 0, 16);
+}
+
+.modal-icon-box {
+    -fx-background-color: #eff6ff;
+    -fx-background-radius: 12;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-width: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+}
+
+.modal-icon-box .button-icon {
+    -fx-stroke: -am-primary;
+    -fx-scale-x: 0.9;
+    -fx-scale-y: 0.9;
+}
+
+.modal-title {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.modal-subtitle {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 13px;
+}
+
+/* Live "price x quantity" preview inside the dialog */
+.value-preview {
+    -fx-background-color: #e8edf5, #f8fafc;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 12 14 12 14;
+}
+
+.value-preview-label {
+    -fx-text-fill: -am-text-muted;
+    -fx-font-size: 13px;
+}
+
+.value-preview-value {
+    -fx-text-fill: -am-text;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
