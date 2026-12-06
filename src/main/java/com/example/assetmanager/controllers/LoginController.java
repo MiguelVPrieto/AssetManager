@@ -32,34 +32,34 @@ public class LoginController {
         switch (state) {
             case 0:
                 goToDashboard();
+                break;
             case 1:
-                errorLabel.setVisible(false);
                 errorLabel.setText("Wrong username and/or password");
                 errorLabel.setVisible(true);
                 errorLabel.setManaged(true);
+                break;
             case 2:
-                errorLabel.setVisible(false);
                 errorLabel.setText("Account does not exist");
                 errorLabel.setVisible(true);
                 errorLabel.setManaged(true);
+                break;
             case 3:
-                errorLabel.setVisible(false);
                 errorLabel.setText("Username is too long");
                 errorLabel.setVisible(true);
                 errorLabel.setManaged(true);
+                break;
             case 4:
-                errorLabel.setVisible(false);
                 errorLabel.setText("Password is too long");
                 errorLabel.setVisible(true);
                 errorLabel.setManaged(true);
+                break;
             case 5:
-                errorLabel.setVisible(false);
                 errorLabel.setText("Please insert a password to login");
                 errorLabel.setVisible(true);
                 errorLabel.setManaged(true);
+                break;
             default:
-                errorLabel.setVisible(false);
-                errorLabel.setText("");
+                break;
         }
     }
 
