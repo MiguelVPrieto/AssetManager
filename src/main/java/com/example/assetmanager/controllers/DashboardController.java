@@ -18,6 +18,8 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 
 public class DashboardController {
+    protected static User user = SessionManager.getCurrentUser();
+
     @FXML
     protected Label usernameLabel, emailLabel, assetCountLabel, assetCountBadge, positionValueLabel, addAssetErrorLabel;
 
@@ -68,18 +70,16 @@ public class DashboardController {
         float priceNum = Float.parseFloat(price);
         int quantityNum = Integer.parseInt(quantity);
 
-        int userId = SessionManager.getCurrentUser().getId();
+        int userId = user.getId();
 
         int assetId = DatabaseManager.alreadyAdded(ticker, userId);
         if (assetId == -1) {
             Asset asset = new Asset(userId, name, ticker, quantityNum, priceNum);
             DatabaseManager.addAsset(asset);
             asset.setAssetId(DatabaseManager.getAssetId(ticker, userId));
-            int numberAssets = SessionManager.getCurrentUser().getNumberAssets();
+            int numberAssets = user.getNumberAssets();
             numberAssets++;
             DatabaseManager.setNumberAssets(numberAssets, userId);
-            clearAssetRows();
-            loadAssets(SessionManager.getCurrentUser());
         } else {
             int assetQuantity = DatabaseManager.getAssetQuantity(assetId);
             float assetPrice = DatabaseManager.getAssetPrice(assetId);
@@ -87,11 +87,12 @@ public class DashboardController {
             float newAssetPrice = ((assetQuantity*assetPrice)+(quantityNum*priceNum))/(quantityNum+assetQuantity);
             int newAssetQuantity = assetQuantity+quantityNum;
             DatabaseManager.updateAsset(assetId, newAssetQuantity, newAssetPrice);
-            clearAssetRows();
-            loadAssets(SessionManager.getCurrentUser());
         }
-
+        
+        user.updateNumberAssets();
+        SessionManager.updateCurrentUser(user);
         closeAddAssetDialog();
+        clearAssetRows();
         initialize();
     }
 
@@ -105,7 +106,6 @@ public class DashboardController {
 
     @FXML
     private void initialize() {
-        User user = SessionManager.getCurrentUser();
         if (user != null) {
             setUser(user);
         } else return;

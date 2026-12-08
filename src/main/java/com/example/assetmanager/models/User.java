@@ -43,4 +43,8 @@ public class User {
 
         return assets;
     }
+
+    public void updateNumberAssets() {
+        this.numberAssets = DatabaseManager.getNumberAssets(this.username);
+    }
 }

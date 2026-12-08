@@ -168,7 +168,7 @@ VALUES (?, ?, ?)
                 do {
                     result.next();
                     i--;
-                } while (i > 0);
+                } while (i >= 0);
                 assetId = result.getInt("assetId");
             }
         } catch (SQLException e) {
