@@ -21,7 +21,7 @@ public class DashboardController {
     protected static User user = SessionManager.getCurrentUser();
 
     @FXML
-    protected Label usernameLabel, emailLabel, assetCountLabel, assetCountBadge, positionValueLabel, addAssetErrorLabel;
+    protected Label usernameLabel, emailLabel, assetCountLabel, assetCountBadge, positionValueLabel, addAssetErrorLabel, totalValueLabel, largestHoldingLabel;
 
     @FXML
     protected VBox emptyState, assetList;
@@ -112,7 +112,9 @@ public class DashboardController {
 
         assetCountLabel.setText(String.valueOf(user.getNumberAssets()));
         assetCountBadge.setText(String.valueOf(user.getNumberAssets()));
-        loadAssets(user);
+        float value = loadAssets(user);
+        totalValueLabel.setText(String.valueOf(value));
+        //largestHoldingLabel.setText(largestHolding());
     }
 
     // Load login view
@@ -125,17 +127,21 @@ public class DashboardController {
     }
 
     // Load assets from current user
-    protected void loadAssets(User user) {
+    protected float loadAssets(User user) {
         int numberAssets = user.getNumberAssets();
         Asset[] assets = user.getAssets();
+        float totalValue = 0.00f;
 
         if (numberAssets > 0) {
             emptyState.setVisible(false);
 
             for (int i = 0; i < numberAssets; i++) {
                 addAssetRow(assets[i]);
+                totalValue += (assets[i].price * assets[i].quantity);
             }
         }
+
+        return totalValue;
     }
 
     protected void addAssetRow(Asset asset) {
@@ -148,11 +154,13 @@ public class DashboardController {
             Label nameLabel = (Label) loader.getNamespace().get("nameLabel");
             Label priceLabel = (Label) loader.getNamespace().get("priceLabel");
             Label quantityLabel = (Label) loader.getNamespace().get("quantityLabel");
+            Label valueLabel = (Label) loader.getNamespace().get("valueLabel");
             Button deleteButton = (Button) loader.getNamespace().get("deleteButton");
 
             nameLabel.setText(asset.name);
             priceLabel.setText(String.valueOf(asset.price));
             quantityLabel.setText(String.valueOf(asset.quantity));
+            valueLabel.setText(String.valueOf(asset.price*asset.quantity));
 
             deleteButton.setOnAction(e -> deleteAssetRow(row, asset.getAssetId()));
 
@@ -176,5 +184,19 @@ public class DashboardController {
     protected void clearAssetRows() {
         assetList.getChildren().clear();
         emptyState.setVisible(true);
+    }
+
+    protected String largestHolding() {
+        Asset[] assets = user.getAssets();
+        float maxi = 0.00f;
+        String ticker = "—";
+        for (Asset asset : assets) {
+            float value = asset.price * asset.quantity;
+            if (value > maxi) {
+                maxi = value;
+                ticker = asset.ticker;
+            }
+        }
+        return ticker;
     }
 }
