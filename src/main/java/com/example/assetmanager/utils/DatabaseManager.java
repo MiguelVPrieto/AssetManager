@@ -367,4 +367,21 @@ WHERE assetId = ?
 
         return false;
     }
+
+    public static boolean deleteAsset(int assetId) {
+        String sql = "DELETE FROM assets WHERE assetId = ?";
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, assetId);
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows > 0) return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
 }

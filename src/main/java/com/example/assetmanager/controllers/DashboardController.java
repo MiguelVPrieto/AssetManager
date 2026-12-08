@@ -88,11 +88,10 @@ public class DashboardController {
             int newAssetQuantity = assetQuantity+quantityNum;
             DatabaseManager.updateAsset(assetId, newAssetQuantity, newAssetPrice);
         }
-        
+
         user.updateNumberAssets();
         SessionManager.updateCurrentUser(user);
         closeAddAssetDialog();
-        clearAssetRows();
         initialize();
     }
 
@@ -106,6 +105,7 @@ public class DashboardController {
 
     @FXML
     private void initialize() {
+        clearAssetRows();
         if (user != null) {
             setUser(user);
         } else return;
@@ -154,12 +154,23 @@ public class DashboardController {
             priceLabel.setText(String.valueOf(asset.price));
             quantityLabel.setText(String.valueOf(asset.quantity));
 
-            deleteButton.setOnAction(e -> assetList.getChildren().remove(row));
+            deleteButton.setOnAction(e -> deleteAssetRow(row, asset.getAssetId()));
 
             assetList.getChildren().add(row);
         } catch (IOException err) {
             System.err.println(err.getMessage());
         }
+    }
+
+    protected void deleteAssetRow(Parent row, int assetId) {
+        assetList.getChildren().remove(row);
+        DatabaseManager.deleteAsset(assetId);
+        int numberAssets = user.getNumberAssets();
+        numberAssets--;
+        DatabaseManager.setNumberAssets(numberAssets, user.getId());
+        user.updateNumberAssets();
+        SessionManager.updateCurrentUser(user);
+        initialize();
     }
 
     protected void clearAssetRows() {

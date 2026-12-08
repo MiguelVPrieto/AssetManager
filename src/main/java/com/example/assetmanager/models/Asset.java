@@ -35,4 +35,8 @@ public class Asset {
     public int getUserId() {
         return this.userId;
     }
+
+    public int getAssetId() {
+        return this.assetId;
+    }
 }
